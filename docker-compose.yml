@@ -1,0 +1,8 @@
+# One command: docker compose up --build   →   open http://localhost:8080 in Google Chrome
+services:
+  shrutlekh:
+    build: .
+    image: shrutlekh:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped
