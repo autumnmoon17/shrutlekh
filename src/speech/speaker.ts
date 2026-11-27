@@ -48,13 +48,14 @@ export class Speaker {
   voiceFor(lang: Lang): SpeechSynthesisVoice | null {
     const vs = this.voices.length ? this.voices : typeof speechSynthesis !== 'undefined' ? speechSynthesis.getVoices() : [];
     const want = lang === 'hi' ? [/^hi[-_]IN/i, /^hi/i] : [/^en[-_]IN/i, /^en[-_]GB/i, /^en/i];
+    // Offline exams must use a voice installed on the laptop: a network voice would go silent.
     const rank = (v: SpeechSynthesisVoice) => {
       const i = want.findIndex((re) => re.test(v.lang) || (lang === 'hi' && /hindi|हिन्दी/i.test(v.name)));
-      if (i < 0) return 99;
-      return i * 2 + (this.preferLocal && !v.localService ? 1 : 0);
+      if (i < 0) return 999;
+      return i + (this.preferLocal && !v.localService ? 100 : 0);
     };
     const best = [...vs].sort((a, b) => rank(a) - rank(b))[0];
-    return best && rank(best) < 99 ? best : null;
+    return best && rank(best) < 999 ? best : null;
   }
 
   hasVoice(lang: Lang): boolean {

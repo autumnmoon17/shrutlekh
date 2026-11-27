@@ -131,6 +131,7 @@ export function Setup(props: {
     }
   }
 
+  speaker.preferLocal = engine === 'on-device';
   const hasVoice = speaker.hasVoice(lang);
   const canStart = supported && heard.trim().length > 0;
 
