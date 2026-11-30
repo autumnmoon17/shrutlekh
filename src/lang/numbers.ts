@@ -37,7 +37,7 @@ export function parseOrdinal(token: string): number | null {
 
 const OPTION_LETTERS: Record<string, string> = {
   a: 'A', b: 'B', c: 'C', d: 'D',
-  ay: 'A', bee: 'B', be: 'B', see: 'C', sea: 'C', si: 'C', dee: 'D', di: 'D',
+  ay: 'A', bee: 'B', be: 'B', bi: 'B', see: 'C', sea: 'C', si: 'C', dee: 'D', di: 'D',
   'ए': 'A', 'बी': 'B', 'सी': 'C', 'डी': 'D',
   // Hindi papers sometimes label options क ख ग घ
   'क': 'A', 'ख': 'B', 'ग': 'C', 'घ': 'D',

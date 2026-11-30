@@ -50,7 +50,9 @@ export const PHRASES: Record<CommandId, string[]> = {
   ],
   readAnswer: [
     'mera jawab padho', 'mera jawaab padho', 'jawab padho', 'jawaab padho', 'mera uttar padho',
-    'uttar padho', 'read my answer', 'read answer', 'read the answer', 'read back',
+    'uttar padho', 'read my answer', 'read answer', 'read the answer', 'read back', 'repeat my answer',
+    'repeat the answer', 'read me my answer', 'read back my answer', 'read out my answer', 'what did i write',
+    'what have i written', 'what is written', 'read what i wrote', 'read it', 'my answer',
     'मेरा जवाब पढ़ो', 'जवाब पढ़ो', 'मेरा उत्तर पढ़ो', 'उत्तर पढ़ो', 'रीड माय आंसर', 'मेरा आंसर पढ़ो',
   ],
   readLast: [
@@ -60,11 +62,13 @@ export const PHRASES: Record<CommandId, string[]> = {
   deleteSentence: [
     'aakhri line hatao', 'akhri line hatao', 'pichhli line hatao', 'pichli line hatao', 'aakhri vakya hatao',
     'delete last sentence', 'delete last line', 'delete the last sentence', 'remove last sentence',
+    'delete this sentence', 'delete that sentence', 'remove that sentence', 'remove the last sentence', 'delete the last line',
     'आखिरी लाइन हटाओ', 'पिछली लाइन हटाओ', 'आखिरी वाक्य हटाओ', 'डिलीट लास्ट सेंटेंस', 'डिलीट लास्ट लाइन',
   ],
   deleteWord: [
     'aakhri shabd hatao', 'akhri shabd hatao', 'pichhla shabd hatao', 'aakhri word hatao',
-    'delete last word', 'delete the last word', 'remove last word',
+    'delete last word', 'delete the last word', 'remove last word', 'delete that word', 'delete this word',
+    'remove the last word', 'remove that word',
     'आखिरी शब्द हटाओ', 'पिछला शब्द हटाओ', 'आखिरी वर्ड हटाओ', 'डिलीट लास्ट वर्ड',
   ],
   newParagraph: [

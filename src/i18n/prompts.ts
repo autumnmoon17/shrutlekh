@@ -49,6 +49,13 @@ export const T = {
   punctuation: (name: P): P => name,
   replaced: (from: string, to: string): P => ({ hi: `बदल दिया: ${from} की जगह ${to}।`, en: `Replaced ${from} with ${to}.` }),
   notFound: (x: string): P => ({ hi: `${x} नहीं मिला।`, en: `${x} was not found.` }),
+  deletedCount: (n: number, what: 'word' | 'sentence'): P => ({
+    hi: `आखिरी ${n} ${what === 'word' ? 'शब्द' : n === 1 ? 'लाइन' : 'लाइनें'} हटा दीं।`,
+    en: `Deleted the last ${n} ${what}${n === 1 ? '' : 's'}.`,
+  }),
+  deletedPhrase: (x: string): P => ({ hi: `हटाया: ${x}।`, en: `Deleted: ${x}.` }),
+  deletedAfter: (x: string): P => ({ hi: `${x} के बाद का सब हटा दिया।`, en: `Deleted everything after ${x}.` }),
+  deletedSentenceWith: (x: string): P => ({ hi: `यह लाइन हटा दी: ${x}`, en: `Deleted the sentence: ${x}` }),
   undone: { hi: 'वापस किया।', en: 'Undone.' } as P,
   nothingToUndo: { hi: 'वापस करने को कुछ नहीं।', en: 'Nothing to undo.' } as P,
   spellingStart: { hi: 'अक्षर बोलिए, अंग्रेज़ी में।', en: 'Say the letters.' } as P,

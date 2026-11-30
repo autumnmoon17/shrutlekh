@@ -7,6 +7,7 @@ const ROWS: { what: string; hi: string; en: string }[] = [
   { what: 'Write', hi: 'just speak · फुल स्टॉप · कॉमा · नया पैराग्राफ', en: 'just speak · full stop · comma · new paragraph' },
   { what: 'Hear it back', hi: 'मेरा जवाब पढ़ो', en: 'read my answer' },
   { what: 'Fix', hi: 'आखिरी शब्द हटाओ · आखिरी लाइन हटाओ · वापस', en: 'delete last word · delete last sentence · undo' },
+  { what: 'Delete words', hi: 'X हटाओ · X के बाद सब हटाओ', en: 'delete X · delete everything after X · delete last 2 sentences' },
   { what: 'Replace', hi: 'X को Y से बदलो', en: 'replace X with Y' },
   { what: 'Spell', hi: 'स्पेलिंग → P H O T O N', en: 'spelling → P H O T O N' },
   { what: 'Maths', hi: 'गणित शुरू → x squared plus 2x … → गणित बंद', en: 'maths on → x squared plus 2x … → maths off' },

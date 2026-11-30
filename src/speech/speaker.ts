@@ -47,7 +47,9 @@ export class Speaker {
 
   voiceFor(lang: Lang): SpeechSynthesisVoice | null {
     const vs = this.voices.length ? this.voices : typeof speechSynthesis !== 'undefined' ? speechSynthesis.getVoices() : [];
-    const want = lang === 'hi' ? [/^hi[-_]IN/i, /^hi/i] : [/^en[-_]IN/i, /^en[-_]GB/i, /^en/i];
+    // Indian voices first. With no Indian-English voice installed, the Hindi (India) voice reads
+    // English too, with an Indian accent, before falling back to British or American voices.
+    const want = lang === 'hi' ? [/^hi[-_]IN/i, /^hi/i] : [/^en[-_]IN/i, /^hi[-_]IN/i, /^en[-_]GB/i, /^en/i];
     // Offline exams must use a voice installed on the laptop: a network voice would go silent.
     const rank = (v: SpeechSynthesisVoice) => {
       const i = want.findIndex((re) => re.test(v.lang) || (lang === 'hi' && /hindi|हिन्दी/i.test(v.name)));

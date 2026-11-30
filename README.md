@@ -54,6 +54,7 @@ On the setup screen, **Download offline speech (Hindi + English)** installs Chro
 | Write | just speak · full stop · comma · question mark · new paragraph | बस बोलिए · फुल स्टॉप · कॉमा · नया पैराग्राफ |
 | Hear it back | read my answer · read last sentence | मेरा जवाब पढ़ो · आखिरी लाइन पढ़ो |
 | Fix | delete last word · delete last sentence · undo | आखिरी शब्द हटाओ · आखिरी लाइन हटाओ · वापस |
+| Delete words | delete X · delete everything after X · delete the sentence with X · delete last 2 sentences | X हटाओ · X के बाद सब हटाओ · X वाली लाइन हटाओ |
 | Replace | replace X with Y | X को Y से बदलो |
 | Spell a word | spelling → "P H O T O N" | स्पेलिंग → P H O T O N |
 | Maths | maths on → "x squared plus 2x …" → maths off | गणित शुरू → … → गणित बंद |
@@ -62,7 +63,7 @@ On the setup screen, **Download offline speech (Hindi + English)** installs Chro
 | Time, help, speed | time left · help · read slowly | कितना समय बचा है · मदद · धीरे पढ़ो |
 | Finish | submit → yes | जमा करो → हाँ |
 
-Commands are matched against the whole utterance, so ordinary answers are never mistaken for commands. Matching tolerates small recognition slips, nukta and spelling variants, and English said inside a Hindi session ("नेक्स्ट क्वेश्चन").
+Commands can be said naturally ("could you please delete the last sentence", "read my answer back to me"): politeness and filler words are ignored, and common recognition slips on "delete" are repaired. Commands are matched against the whole utterance, so ordinary answers are never mistaken for commands. Matching tolerates small recognition slips, nukta and spelling variants, and English said inside a Hindi session ("नेक्स्ट क्वेश्चन").
 
 ## How it handles real exam conditions
 

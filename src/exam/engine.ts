@@ -197,7 +197,37 @@ const COMMAND_LABEL: Record<Match['id'], string> = {
   replace: 'replace',
   language: 'answer language',
   likho: 'write as text',
+  deleteCount: 'delete the last few',
+  deletePhrase: 'delete words',
+  deleteAfter: 'delete everything after',
+  deleteSentenceWith: 'delete the sentence with',
 };
+
+/** Last place the spoken phrase occurs in the answer, ignoring case and punctuation between words. */
+function findLast(a: Answer, phrase: string): { i: number; start: number; end: number } | null {
+  const words = phrase
+    .trim()
+    .split(/\s+/)
+    .map((w) => w.replace(/[.,?!।]+$/g, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .filter(Boolean);
+  if (!words.length) return null;
+  const re = new RegExp(words.join('[\\s,.;:!?।]+'), 'giu');
+  for (let i = a.chunks.length - 1; i >= 0; i--) {
+    const c = a.chunks[i];
+    if (c.kind !== 'text') continue;
+    let hit: RegExpExecArray | null = null;
+    let m: RegExpExecArray | null;
+    re.lastIndex = 0;
+    while ((m = re.exec(c.text))) {
+      hit = m;
+      if (m[0].length === 0) re.lastIndex++;
+    }
+    if (hit) return { i, start: hit.index, end: hit.index + hit[0].length };
+  }
+  return null;
+}
+
+const tidy = (t: string) => t.replace(/\s+([.,?।])/g, '$1').replace(/\s{2,}/g, ' ').trim();
 
 function runCommand(c: Ctx, m: Match) {
   const { s, paper, L } = c;
@@ -369,6 +399,75 @@ function runCommand(c: Ctx, m: Match) {
       a.recogLang = m.lang;
       c.say.push(T.languageSet(m.lang)[L]);
       break;
+    case 'deleteCount': {
+      pushUndo(s);
+      let removed = 0;
+      for (let k = 0; k < m.n; k++) {
+        const i = lastIndex(a.chunks);
+        if (i < 0) break;
+        const ch = a.chunks[i];
+        if (m.what === 'word' && ch.kind === 'text') {
+          const words = ch.text.trim().split(/\s+/);
+          words.pop();
+          if (words.length) a.chunks[i] = { ...ch, text: words.join(' ') };
+          else a.chunks.splice(i, 1);
+        } else a.chunks.splice(i, 1);
+        removed++;
+      }
+      if (!removed) {
+        s.undo.pop();
+        c.say.push(T.nothingToDelete[L]);
+      } else c.say.push(T.deletedCount(removed, m.what)[L]);
+      break;
+    }
+    case 'deletePhrase': {
+      const hit = findLast(a, m.text);
+      if (!hit) {
+        c.say.push(T.notFound(m.text)[L]);
+        break;
+      }
+      pushUndo(s);
+      const ch = a.chunks[hit.i] as Extract<Chunk, { kind: 'text' }>;
+      const rest = tidy(ch.text.slice(0, hit.start) + ' ' + ch.text.slice(hit.end));
+      if (rest) a.chunks[hit.i] = { ...ch, text: rest };
+      else a.chunks.splice(hit.i, 1);
+      c.say.push(T.deletedPhrase(m.text)[L]);
+      c.action = `deleted "${m.text}"`;
+      break;
+    }
+    case 'deleteAfter': {
+      const hit = findLast(a, m.text);
+      if (!hit) {
+        c.say.push(T.notFound(m.text)[L]);
+        break;
+      }
+      pushUndo(s);
+      const ch = a.chunks[hit.i] as Extract<Chunk, { kind: 'text' }>;
+      const keep = tidy(ch.text.slice(0, hit.end));
+      a.chunks.splice(hit.i);
+      if (keep) a.chunks.push({ ...ch, text: keep });
+      c.say.push(T.deletedAfter(m.text)[L]);
+      c.action = `deleted everything after "${m.text}"`;
+      break;
+    }
+    case 'deleteSentenceWith': {
+      const hit = findLast(a, m.text);
+      if (!hit) {
+        c.say.push(T.notFound(m.text)[L]);
+        break;
+      }
+      pushUndo(s);
+      const ch = a.chunks[hit.i] as Extract<Chunk, { kind: 'text' }>;
+      const parts = [...ch.text.matchAll(/[^.?!।]+[.?!।]*/g)];
+      const p = parts.find((x) => x.index! <= hit.start && hit.start < x.index! + x[0].length);
+      const removed = p ? p[0].trim() : ch.text;
+      const rest = p ? tidy(ch.text.slice(0, p.index) + ' ' + ch.text.slice(p.index! + p[0].length)) : '';
+      if (rest) a.chunks[hit.i] = { ...ch, text: rest };
+      else a.chunks.splice(hit.i, 1);
+      c.say.push(T.deletedSentenceWith(removed)[L]);
+      c.action = `deleted the sentence "${removed}"`;
+      break;
+    }
     case 'likho':
       append(s, { kind: 'text', text: m.text, at: c.now });
       c.effects.push({ type: 'tick' });
