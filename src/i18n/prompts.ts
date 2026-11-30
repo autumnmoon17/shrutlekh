@@ -53,6 +53,11 @@ export const T = {
     hi: `आखिरी ${n} ${what === 'word' ? 'शब्द' : n === 1 ? 'लाइन' : 'लाइनें'} हटा दीं।`,
     en: `Deleted the last ${n} ${what}${n === 1 ? '' : 's'}.`,
   }),
+  answerSaved: (words: number): P => ({
+    hi: `जवाब सेव हो गया, ${words} शब्द।`,
+    en: `Answer saved, ${words} ${words === 1 ? 'word' : 'words'}.`,
+  }),
+  lastDone: { hi: 'यह आखिरी सवाल था। तैयार हों तो जमा करो बोलिए।', en: 'That was the last question. Say submit when you are ready.' } as P,
   deletedPhrase: (x: string): P => ({ hi: `हटाया: ${x}।`, en: `Deleted: ${x}.` }),
   deletedAfter: (x: string): P => ({ hi: `${x} के बाद का सब हटा दिया।`, en: `Deleted everything after ${x}.` }),
   deletedSentenceWith: (x: string): P => ({ hi: `यह लाइन हटा दी: ${x}`, en: `Deleted the sentence: ${x}` }),

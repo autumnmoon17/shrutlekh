@@ -6,6 +6,7 @@ const ROWS: { what: string; hi: string; en: string }[] = [
   { what: 'Move', hi: 'अगला सवाल · पिछला सवाल · सवाल नंबर 4', en: 'next question · previous question · question 4' },
   { what: 'Write', hi: 'just speak · फुल स्टॉप · कॉमा · नया पैराग्राफ', en: 'just speak · full stop · comma · new paragraph' },
   { what: 'Hear it back', hi: 'मेरा जवाब पढ़ो', en: 'read my answer' },
+  { what: 'Done', hi: 'जवाब खत्म · हो गया', en: 'end of answer · I am done' },
   { what: 'Fix', hi: 'आखिरी शब्द हटाओ · आखिरी लाइन हटाओ · वापस', en: 'delete last word · delete last sentence · undo' },
   { what: 'Delete words', hi: 'X हटाओ · X के बाद सब हटाओ', en: 'delete X · delete everything after X · delete last 2 sentences' },
   { what: 'Replace', hi: 'X को Y से बदलो', en: 'replace X with Y' },

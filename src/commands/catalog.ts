@@ -25,7 +25,8 @@ export type CommandId =
   | 'submit'
   | 'slower'
   | 'faster'
-  | 'cancel';
+  | 'cancel'
+  | 'endAnswer';
 
 export const PHRASES: Record<CommandId, string[]> = {
   readQuestion: [
@@ -104,6 +105,12 @@ export const PHRASES: Record<CommandId, string[]> = {
   slower: ['dheere padho', 'dhire padho', 'read slowly', 'slower', 'धीरे पढ़ो', 'धीरे बोलो'],
   faster: ['tez padho', 'jaldi padho', 'read faster', 'faster', 'तेज पढ़ो', 'जल्दी पढ़ो'],
   cancel: ['cancel', 'rehne do', 'chhodo', 'कैंसिल', 'रहने दो', 'छोड़ो'],
+  endAnswer: [
+    'end of answer', 'end answer', 'end of my answer', 'answer done', 'answer complete', 'answer finished', 'done',
+    'i am done', 'i m done', 'finished', 'that s my answer', 'that is my answer', 'that is all', 'that s all',
+    'jawab khatam', 'jawaab khatam', 'jawab pura', 'ho gaya', 'uttar samapt',
+    'जवाब खत्म', 'जवाब पूरा', 'जवाब पूरा हुआ', 'हो गया', 'उत्तर समाप्त', 'एंड ऑफ आंसर', 'डन',
+  ],
 };
 
 /** Exact words accepted as "yes" in confirmations. Everything else is "no". */

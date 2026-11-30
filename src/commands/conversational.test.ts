@@ -71,6 +71,13 @@ describe('the new deletions in the engine', () => {
     expect(r.said[5]).toContain('one two three');
     expect(r.text).toBe('one two three four five six seven eight nine');
   });
+  it('ends an answer and moves on', () => {
+    const r = run(['question 2', 'plants make food from sunlight', 'end of answer']);
+    expect(r.said[2]).toContain('Answer saved, 5 words.');
+    expect(r.said[2]).toContain('Question 3, 3 marks.');
+    expect(matchCommand(['जवाब खत्म'])).toEqual({ id: 'endAnswer' });
+    expect(matchCommand(["I'm done"])).toEqual({ id: 'endAnswer' });
+  });
   it('says so when the words are not there', () => {
     const r = run(['question 2', 'plants make food', 'delete banana']);
     expect(r.said[2]).toBe('banana was not found.');

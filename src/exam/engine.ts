@@ -194,6 +194,7 @@ const COMMAND_LABEL: Record<Match['id'], string> = {
   slower: 'read slower',
   faster: 'read faster',
   cancel: 'cancel',
+  endAnswer: 'end of answer',
   replace: 'replace',
   language: 'answer language',
   likho: 'write as text',
@@ -399,6 +400,13 @@ function runCommand(c: Ctx, m: Match) {
       a.recogLang = m.lang;
       c.say.push(T.languageSet(m.lang)[L]);
       break;
+    case 'endAnswer': {
+      s.mode = 'normal';
+      c.say.push(T.answerSaved(answerWords(a))[L]);
+      if (s.q < n - 1) go(s.q + 1);
+      else c.say.push(T.lastDone[L]);
+      break;
+    }
     case 'deleteCount': {
       pushUndo(s);
       let removed = 0;
