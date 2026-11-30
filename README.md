@@ -1,12 +1,14 @@
 # Shrutlekh · श्रुतलेख
 
+[![CI](https://github.com/autumnmoon17/shrutlekh/actions/workflows/ci.yml/badge.svg)](https://github.com/autumnmoon17/shrutlekh/actions/workflows/ci.yml)
+
 **A voice-first exam scribe for blind and low-vision students in India.**
 The student holds Space and speaks. Shrutlekh reads the question paper aloud, writes down exactly what the student dictates, lets them fix it by voice, and reads every word back, so they finally know what is on their answer sheet. It only transcribes: no hints, no autocomplete, no AI-written text.
 
 > Built for the Scaler × Wispr Flow hackathon "India Runs on Voice" (Round 2, 27–30 Nov 2026). Theme: Inclusive education.
 
-- **Live demo:** _link added at submission_ (open in Google Chrome on a laptop)
-- **Demo video:** _link added at submission_
+- **Live demo:** https://autumnmoon17.github.io/shrutlekh/ (open in Google Chrome on a laptop and allow the microphone)
+- **Demo video:** linked in the hackathon submission
 
 ---
 
