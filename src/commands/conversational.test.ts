@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { matchCommand } from './match';
-import { answerPlain, createExam, handleUtterance } from '../exam/engine';
+import { answerPlain, createExam, handleUtterance, speakSymbols } from '../exam/engine';
 import { SEED_PAPER } from '../papers/seed';
 import type { ExamState } from '../types';
 
@@ -77,6 +77,11 @@ describe('the new deletions in the engine', () => {
     expect(r.said[2]).toContain('Question 3, 3 marks.');
     expect(matchCommand(['जवाब खत्म'])).toEqual({ id: 'endAnswer' });
     expect(matchCommand(["I'm done"])).toEqual({ id: 'endAnswer' });
+  });
+  it('reads maths symbols in dictated text as words', () => {
+    expect(speakSymbols('X - 2√2 whole square')).toBe('X minus 2 root 2 whole square');
+    expect(speakSymbols('x² + 2x − 8 = 0')).toBe('x squared plus 2x minus 8 equals 0');
+    expect(speakSymbols('a well-known fact')).toBe('a well-known fact');
   });
   it('says so when the words are not there', () => {
     const r = run(['question 2', 'plants make food', 'delete banana']);

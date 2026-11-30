@@ -82,12 +82,34 @@ export function optionsSpeech(paper: Paper, q: number, L: Lang): string[] {
   return [T.optionsIntro[L], ...opts.map((o, i) => T.optionLine('ABCD'[i] ?? String(i + 1), o)[L])];
 }
 
+/**
+ * Maths symbols that the recogniser writes into ordinary text ("X - 2√2") are read as words,
+ * so the student hears exactly what was written. The written text itself is not changed.
+ */
+export function speakSymbols(t: string): string {
+  return t
+    .replace(/√\s*/g, ' root ')
+    .replace(/∛\s*/g, ' cube root ')
+    .replace(/²/g, ' squared ')
+    .replace(/³/g, ' cubed ')
+    .replace(/([A-Za-z]|\d|[²³)])\s*[−–-]\s*/g, '$1 minus ')
+    .replace(/(^|\s)[−–-](?=\s*[\dA-Za-z(√])/g, '$1minus ')
+    .replace(/\s*\+\s*/g, ' plus ')
+    .replace(/\s*=\s*/g, ' equals ')
+    .replace(/\s*[×*]\s*/g, ' times ')
+    .replace(/\s*÷\s*/g, ' divided by ')
+    .replace(/\^\s*/g, ' to the power ')
+    .replace(/π/g, ' pi ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /** Read-back: exactly what is written, chunk by chunk. */
 export function answerSpeech(a: Answer, L: Lang): string[] {
   const out: string[] = [];
   if (a.option) out.push(T.chosenOptionIs(a.option)[L]);
   for (const c of a.chunks) {
-    if (c.kind === 'text') out.push(c.text);
+    if (c.kind === 'text') out.push(speakSymbols(c.text));
     else if (c.kind === 'para') out.push(T.newParagraphSpoken[L]);
     else out.push(c.spoken);
   }
